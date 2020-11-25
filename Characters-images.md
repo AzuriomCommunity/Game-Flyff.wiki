@@ -5,6 +5,7 @@ In your Neuz project on the Source files folder:
 Put this in your common defines
 ```cpp
 #define __AZURIOM_IMAGES
+#define AZURIOM_DB "Azuriom" //This is the DB you created for the CMS
 ```
 Now follow the steps :
 <details>
@@ -201,7 +202,7 @@ Add right after :
 	query.Clear();
 
 	char szQuery_Azuriom[200] = { 0, };
-	sprintf(szQuery_Azuriom, "SELECT TOP 1 [access_token] FROM [Azuriom].[dbo].[users] WHERE [id] = '%d'", azu_id);
+	sprintf(szQuery_Azuriom, "SELECT TOP 1 [access_token] FROM [%s].[dbo].[users] WHERE [id] = '%d'", AZURIOM_DB, azu_id);
 
 	query.Exec(szQuery_Azuriom);
 

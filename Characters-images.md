@@ -6,6 +6,8 @@ Put this in your common defines
 ```cpp
 #define __AZURIOM_IMAGES
 #define AZURIOM_DB "Azuriom" //This is the DB you created for the CMS
+#define AZURIOM_WEBSITE "my-website.com" // can be an ip address
+#define AZURIOM_WEBSITE_PORT 80
 ```
 Now follow the steps :
 <details>
@@ -86,7 +88,7 @@ Add right after :
 		pd3dDevice->GetBackBuffer(0, 0, D3DBACKBUFFER_TYPE_FORCE_DWORD, &pDestTarget);
 		LPD3DXBUFFER buffer;
 		D3DXSaveSurfaceToFileInMemory(&buffer, D3DXIFF_PNG, pDestTarget, NULL, &rectCtrl);
-		httplib::Client cli("flyff.test", 80);
+		httplib::Client cli(AZURIOM_WEBSITE, AZURIOM_WEBSITE_PORT);
 		httplib::Headers headers = {
 			{ "Content-Type", "multipart/form-data"},
 			{ "Accept", "application/json"}

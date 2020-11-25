@@ -6,7 +6,7 @@ Put this in your common defines
 ```cpp
 #define __AZURIOM_IMAGES
 #define AZURIOM_DB "Azuriom" //This is the DB you created for the CMS
-#define AZURIOM_WEBSITE "my-website.com" // can be an ip address
+#define AZURIOM_WEBSITE "my-website.com" // for more info look at https://github.com/yhirose/cpp-httplib#client-1 
 #define AZURIOM_WEBSITE_PORT 80
 ```
 Now follow the steps :

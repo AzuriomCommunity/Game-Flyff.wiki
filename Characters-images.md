@@ -210,7 +210,7 @@ Add right after :
 		 query.GetStr("access_token", token);
 	}
 	query.Clear();
-	ar.WriteString(token);## 
+	ar.WriteString(token);
 #endif
 
 ```

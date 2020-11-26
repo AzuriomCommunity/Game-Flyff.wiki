@@ -27,12 +27,13 @@ void CDPSrvr::OnBuyingInfo( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBu
 
 	if (IsValidObj(pUser) && (pWorld = pUser->GetWorld()))
 	{
-		if (bi2.szBxaid == CheckPw) {
-			bi2.dwRetVal = pUser->CreateItem(&itemElem, &nId);
-			char message[255];
-			sprintf(message, "You received %s", itemElem.GetName());
-			pUser->AddText(message);
-		}
+		if(bi2.szBxaid != CheckPw) return;
+
+		bi2.dwRetVal = pUser->CreateItem(&itemElem, &nId);
+		char message[255];
+		sprintf(message, "You received %s", itemElem.GetName());
+		pUser->AddText(message);
+		
 #ifdef __LAYER_1015
 		g_dpDBClient.SavePlayer(pUser, pWorld->GetID(), pUser->GetPos(), pUser->GetLayer());
 #else // __LAYER_1015
@@ -63,13 +64,13 @@ void CDPSrvr::OnBuyingInfo( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBu
 			aLogItem.RecvName = "HOMEPAGE_SHOP";
 			g_DPSrvr.OnLogItem(aLogItem, &itemElem, itemElem.m_nItemNum);
 		}
-	}
-	g_dpDBClient.SendBuyingInfo(&bi2, iSerialNumber);
 
-	static char lpOutputString[260] = { 0, };
-	sprintf(lpOutputString, "dwServerIndex = %d\tdwPlayerId = %d\tdwItemId = %d\tdwItemNum = %d",
+		g_dpDBClient.SendBuyingInfo(&bi2, iSerialNumber);
+		static char lpOutputString[260] = { 0, };
+		sprintf(lpOutputString, "dwServerIndex = %d\tdwPlayerId = %d\tdwItemId = %d\tdwItemNum = %d",
 		bi2.dwServerIndex, bi2.dwPlayerId, bi2.dwItemId, bi2.dwItemNum);
-	OutputDebugString(lpOutputString);
+		OutputDebugString(lpOutputString);
+	}
 }
 
 

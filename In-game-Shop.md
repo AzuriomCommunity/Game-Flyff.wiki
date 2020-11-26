@@ -13,47 +13,33 @@ void CDPSrvr::OnBuyingInfo( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBu
 	CWorld* pWorld;
 	CUser* pUser = g_UserMng.GetUser(dpidCache, dpidUser);
 
-	SERIALNUMBER iSerialNumber = 0;
-
-	bi2.dwRetVal = 0;
-	CItemElem itemElem;
-	itemElem.m_dwItemId = bi2.dwItemId;
-	itemElem.m_nItemNum = (short)bi2.dwItemNum;
-	itemElem.m_bCharged = TRUE;
-	BYTE nId;
-
-	string CheckPw;
-	CheckPw = "8b8d0c753894b018ce454b2e";
-
 	if (IsValidObj(pUser) && (pWorld = pUser->GetWorld()))
 	{
-		if(bi2.szBxaid != CheckPw) return;
+		if (bi2.szBxaid != CheckPw)
+			return;
+
+		SERIALNUMBER iSerialNumber = 0;
+
+		bi2.dwRetVal = 0;
+		CItemElem itemElem;
+		itemElem.m_dwItemId = bi2.dwItemId;
+		itemElem.m_nItemNum = (short)bi2.dwItemNum;
+		BYTE nId;
+
+		string CheckPw;
+		CheckPw = "8b8d0c753894b018ce454b2e";
 
 		bi2.dwRetVal = pUser->CreateItem(&itemElem, &nId);
 		char message[255];
 		sprintf(message, "You received %s", itemElem.GetName());
 		pUser->AddText(message);
-		
-#ifdef __LAYER_1015
-		g_dpDBClient.SavePlayer(pUser, pWorld->GetID(), pUser->GetPos(), pUser->GetLayer());
-#else // __LAYER_1015
-		g_dpDBClient.SavePlayer(pUser, pWorld->GetID(), pUser->GetPos());
-#endif // __LAYER_1015
+
 		if (bi2.dwRetVal)
 		{
 			CItemElem* pItemElem = pUser->m_Inventory.GetAtId(nId);
 			if (pItemElem)
-			{
 				iSerialNumber = pItemElem->GetSerialNumber();
-				pItemElem->m_bCharged = TRUE;
-				if (bi2.dwSenderId > 0)
-				{
-					// %sÀ» %s´ÔÀ¸·ÎºÎÅÍ ¼±¹° ¹Þ¾Ò½À´Ï´Ù.
-				}
-			}
-		}
-		else
-		{
+		} else {
 			LogItemInfo aLogItem;
 			aLogItem.Action = "S";
 			aLogItem.SendName = pUser->GetName();
@@ -64,16 +50,10 @@ void CDPSrvr::OnBuyingInfo( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBu
 			aLogItem.RecvName = "HOMEPAGE_SHOP";
 			g_DPSrvr.OnLogItem(aLogItem, &itemElem, itemElem.m_nItemNum);
 		}
-
+		g_dpDBClient.SavePlayer(pUser, pWorld->GetID(), pUser->GetPos(), pUser->GetLayer());
 		g_dpDBClient.SendBuyingInfo(&bi2, iSerialNumber);
-		static char lpOutputString[260] = { 0, };
-		sprintf(lpOutputString, "dwServerIndex = %d\tdwPlayerId = %d\tdwItemId = %d\tdwItemNum = %d",
-		bi2.dwServerIndex, bi2.dwPlayerId, bi2.dwItemId, bi2.dwItemNum);
-		OutputDebugString(lpOutputString);
 	}
 }
-
-
 ```
 </details>
 

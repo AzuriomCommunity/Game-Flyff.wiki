@@ -12,7 +12,8 @@ void CDPSrvr::OnBuyingInfo( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBu
 
 	CWorld* pWorld;
 	CUser* pUser = g_UserMng.GetUser(dpidCache, dpidUser);
-
+	string CheckPw;
+	CheckPw = "8b8d0c753894b018ce454b2e";
 	if (IsValidObj(pUser) && (pWorld = pUser->GetWorld()))
 	{
 		if (bi2.szBxaid != CheckPw)
@@ -25,9 +26,6 @@ void CDPSrvr::OnBuyingInfo( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBu
 		itemElem.m_dwItemId = bi2.dwItemId;
 		itemElem.m_nItemNum = (short)bi2.dwItemNum;
 		BYTE nId;
-
-		string CheckPw;
-		CheckPw = "8b8d0c753894b018ce454b2e";
 
 		bi2.dwRetVal = pUser->CreateItem(&itemElem, &nId);
 		char message[255];

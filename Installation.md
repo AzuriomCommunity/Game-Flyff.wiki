@@ -22,7 +22,20 @@ EXEC sp_addsrvrolemember
 ### CMS
 - Download the CMS : [https://azuriom.com/en/download](https://azuriom.com/en/download)
 - Unzip the files in your webserver then go to `my-site.com/install.php`
+- When it asks you which game to install click minecraft (don't worry we will change that later)
 - Follow the steps
+
+Once the CMS is up and running we will edit the file `.env` If you don't see it in your web root folder make sure to show hidden files.
+
+- Find `AZURIOM_GAME` and change it to `AZURIOM_GAME=flyff`
+- Paste this in the same file and change accordingly
+
+```
+SQLSRV_HOST=DESKTOP-Q3GD80N
+SQLSRV_PORT=
+SQLSRV_USERNAME=MyNewAdminUser
+SQLSRV_PASSWORD=abcd
+```
  
 ### Flyff plugin
 - Login into your website, then go to the admin panel

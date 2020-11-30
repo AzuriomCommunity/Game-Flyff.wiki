@@ -5,40 +5,47 @@ In the project **WordServer** in the file **DPSrvr.cpp** change the function **O
  
 
  ```cpp
-void CDPSrvr::OnBuyingInfo( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize )
+void CDPSrvr::OnBuyingInfo(CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize)
 {
 	BUYING_INFO2 bi2;
 	ar.Read((void*)&bi2, sizeof(BUYING_INFO2));
 
 	CWorld* pWorld;
 	CUser* pUser = g_UserMng.GetUser(dpidCache, dpidUser);
+
+	SERIALNUMBER iSerialNumber = 0;
+
+	bi2.dwRetVal = 0;
+	CItemElem itemElem;
+	itemElem.m_dwItemId = bi2.dwItemId;
+	itemElem.m_nItemNum = (short)bi2.dwItemNum;
+	itemElem.m_bCharged = TRUE;
+	BYTE nId;
+
 	string CheckPw;
 	CheckPw = "8b8d0c753894b018ce454b2e";
 
 	if (IsValidObj(pUser) && (pWorld = pUser->GetWorld()))
 	{
-		if (bi2.szBxaid != CheckPw)
-			return;
-
-		SERIALNUMBER iSerialNumber = 0;
-
-		bi2.dwRetVal = 0;
-		CItemElem itemElem;
-		itemElem.m_dwItemId = bi2.dwItemId;
-		itemElem.m_nItemNum = (short)bi2.dwItemNum;
-		BYTE nId;
+		if (bi2.szBxaid != CheckPw) return;
 
 		bi2.dwRetVal = pUser->CreateItem(&itemElem, &nId);
 		char message[255];
 		sprintf(message, "You received %s", itemElem.GetName());
 		pUser->AddText(message);
+		g_dpDBClient.SavePlayer(pUser, pWorld->GetID(), pUser->GetPos(), pUser->GetLayer());
 
 		if (bi2.dwRetVal)
 		{
 			CItemElem* pItemElem = pUser->m_Inventory.GetAtId(nId);
 			if (pItemElem)
+			{
 				iSerialNumber = pItemElem->GetSerialNumber();
-		} else {
+				pItemElem->m_bCharged = TRUE;
+			}
+		}
+		else
+		{
 			LogItemInfo aLogItem;
 			aLogItem.Action = "S";
 			aLogItem.SendName = pUser->GetName();
@@ -49,7 +56,7 @@ void CDPSrvr::OnBuyingInfo( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBu
 			aLogItem.RecvName = "HOMEPAGE_SHOP";
 			g_DPSrvr.OnLogItem(aLogItem, &itemElem, itemElem.m_nItemNum);
 		}
-		g_dpDBClient.SavePlayer(pUser, pWorld->GetID(), pUser->GetPos(), pUser->GetLayer());
+
 		g_dpDBClient.SendBuyingInfo(&bi2, iSerialNumber);
 	}
 }

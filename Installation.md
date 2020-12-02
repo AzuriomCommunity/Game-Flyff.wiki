@@ -28,16 +28,12 @@ EXEC sp_addsrvrolemember
 Once the CMS is up and running we will edit the file `.env` If you don't see it in your web root folder make sure to show hidden files.
 
 - Find `AZURIOM_GAME` and change it to `AZURIOM_GAME=flyff`
-- Paste this in the same file and change accordingly
-
-```
-SQLSRV_HOST=DESKTOP-Q3GD80N
-SQLSRV_PORT=
-SQLSRV_USERNAME=MyNewAdminUser
-SQLSRV_PASSWORD=abcd
-```
  
 ### Flyff plugin
-- Login into your website, then go to the admin panel
-- In the plugin section, search for Flyff, download and enable the plugin.
-- Now go to the Servers section (left menu in admin panel) and add a Flyff server (default port for WorldServer is 29000)
+- Drop the flyff.zip inside a directory named 'flyff' in the plugins folder of your azuriom website root
+- Go to the panel admin and enable the plugin
+- if your website run under sql server you have nothing else to do
+
+For those that installed the website with mysql or something else, you will have to go to the settings tab of the flyff plugin, don't click somewhere else it might error out (for now) in case type this in the url `/admin/flyff/settings`. then fill the form and save
+
+- Now go to the Servers section (left menu in admin panel) and add a Flyff server (default port for WorldServer is 29000, used for in-game real time item transfers in the shop)

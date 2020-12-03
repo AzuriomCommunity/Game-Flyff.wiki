@@ -106,7 +106,7 @@ void CWebBox::Refresh_Web()
 ```
 </details>
 
-Now that this is done you shall put your generated password in the file named '.env' in the root of your Azuriom website
+Now that this is done you shall put your generated password in the file named '.env' in the root of your Azuriom website (make sure to show hidden files)
 ```
 FLYFF_WEBSHOP_KEY=8b8d0c753894b018ce454b2e
 ```

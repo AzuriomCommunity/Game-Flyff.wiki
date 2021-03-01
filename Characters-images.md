@@ -5,7 +5,6 @@ In your Neuz project on the Source files folder:
 Put this in your common defines
 ```cpp
 #define __AZURIOM_IMAGES
-#define AZURIOM_DB "Azuriom" //This is the DB you created for the CMS
 #define AZURIOM_WEBSITE "my-website.com" // for more info look at https://github.com/yhirose/cpp-httplib#client-1 
 #define AZURIOM_WEBSITE_PORT 80
 ```
@@ -195,23 +194,13 @@ Add right after :
 	query.Connect(3, "login", "account", g_DbManager.m_szLoginPWD);
 
 	char szQuery[200] = { 0, };
-	sprintf(szQuery, "SELECT TOP 1 [account], [Azuriom_user_id] FROM [ACCOUNT_DBF].[dbo].[ACCOUNT_TBL] WHERE [account] = '%s'", CUserMng::GetInstance()->GetUser(dpId)->GetAccount());
+	sprintf(szQuery, "SELECT TOP 1 [account], [Azuriom_user_access_token] FROM [ACCOUNT_DBF].[dbo].[ACCOUNT_TBL] WHERE [account] = '%s'", CUserMng::GetInstance()->GetUser(dpId)->GetAccount());
 	query.Exec(szQuery);
-	int azu_id = -1;
-	while (query.Fetch()) {
-		azu_id  = query.GetInt("Azuriom_user_id");
-	}
-	query.Clear();
-
-	char szQuery_Azuriom[200] = { 0, };
-	sprintf(szQuery_Azuriom, "SELECT TOP 1 [access_token] FROM [%s].[dbo].[users] WHERE [id] = '%d'", AZURIOM_DB, azu_id);
-
-	query.Exec(szQuery_Azuriom);
-
 	char token[192] = {0,};
 	while (query.Fetch()) {
-		 query.GetStr("access_token", token);
+		 query.GetStr("Azuriom_user_access_token", token);
 	}
+	
 	query.Clear();
 	ar.WriteString(token);
 #endif

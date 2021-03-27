@@ -30,7 +30,7 @@ Once the CMS is up and running we will edit the file `.env` If you don't see it 
 - Find `AZURIOM_GAME` and change it to `AZURIOM_GAME=flyff`
  
 ### Flyff plugin
-- Drop the flyff.zip inside a directory named 'flyff' in the plugins folder of your azuriom website root
+- Drop the flyff.zip inside a directory named 'flyff' in the plugins folder of your azuriom website root then **extract it**
 - Go to the panel admin and enable the plugin
 - if your website run under sql server you have nothing else to do
 

@@ -1,6 +1,6 @@
 ### Database
 - [Change SQL Server Authentication to mixe](https://www.google.com/search?q=Change+SQL+Server+Authentication+Mode) and restart the SQL Server
-- Create a user with a password and replace "MyNewAdminUser" and "abcd"
+- Create a user with a password and replace "MyNewAdminUser" and "abcd" (please use strong password)
 
 ```sql
 USE [master];

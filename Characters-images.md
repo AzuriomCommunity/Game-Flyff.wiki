@@ -80,10 +80,10 @@ Add right after :
 		LPCSTR token = g_dpCertified.GetAzuriomAccessToken();
 		IDirect3DSurface9* pDestTarget;
 		CRect rectCtrl;
-		rectCtrl.top = 25;
-		rectCtrl.bottom = 95;
-		rectCtrl.left = 7;
-		rectCtrl.right = 68;
+		rectCtrl.top = this->m_rectClient.top + lpFace->rect.top;
+		rectCtrl.bottom = this->m_rectClient.top + lpFace->rect.bottom;
+		rectCtrl.left = this->m_rectClient.left + lpFace->rect.left;
+		rectCtrl.right = this->m_rectClient.left + lpFace->rect.right;
 		pd3dDevice->GetBackBuffer(0, 0, D3DBACKBUFFER_TYPE_FORCE_DWORD, &pDestTarget);
 		LPD3DXBUFFER buffer;
 		D3DXSaveSurfaceToFileInMemory(&buffer, D3DXIFF_PNG, pDestTarget, NULL, &rectCtrl);

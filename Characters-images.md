@@ -189,21 +189,35 @@ Add right after :
 
 ```cpp
 #ifdef __AZURIOM_IMAGES
-	CQuery query;
+    CQuery query;
 
-	query.Connect(3, "login", "account", g_DbManager.m_szLoginPWD);
+    query.Connect(3, "login", "account", g_DbManager.m_szLoginPWD);
 
-	char szQuery[200] = { 0, };
-	sprintf(szQuery, "SELECT TOP 1 [account], [Azuriom_user_access_token] FROM [ACCOUNT_DBF].[dbo].[ACCOUNT_TBL] WHERE [account] = '%s'", CUserMng::GetInstance()->GetUser(dpId)->GetAccount());
-	query.Exec(szQuery);
-	char token[192] = {0,};
-	while (query.Fetch()) {
-		 query.GetStr("Azuriom_user_access_token", token);
-	}
-	
-	query.Clear();
-	ar.WriteString(token);
-#endif
+    char szQuery[200] = { 0, };
+    sprintf(szQuery, "SELECT TOP 1 [account], [Azuriom_user_access_token] FROM [ACCOUNT_DBF].[dbo].[ACCOUNT_TBL] WHERE [account] = '%s'", szBak);
+
+    if (query.Exec(szQuery) == FALSE)
+    {
+        Error("[ERROR] Exec SendServerList. %s", szBak);
+        query.Clear();
+        return;
+    }
+
+    if (!query.Fetch())
+    {
+        Error("[ERROR] Fetch SendServerList. %s", szBak);
+        query.Clear();
+        return;
+    }
+
+    char token[192] = { 0, };
+    while (query.Fetch()) {
+        query.GetStr("Azuriom_user_access_token", token, _countof(token));
+    }
+
+    query.Clear();
+    ar.WriteString(token);
+#endif // __AZURIOM_IMAGES
 
 ```
 </details>

@@ -188,6 +188,7 @@ Go to DPCertifier.cpp and look for
 Add right after : 
 
 ```cpp
+
 #ifdef __AZURIOM_IMAGES
     CQuery query;
 
@@ -200,14 +201,6 @@ Add right after :
     {
         Error("[ERROR] Exec SendServerList. %s", szBak);
         query.Clear();
-        return;
-    }
-
-    if (!query.Fetch())
-    {
-        Error("[ERROR] Fetch SendServerList. %s", szBak);
-        query.Clear();
-        return;
     }
 
     char token[192] = { 0, };

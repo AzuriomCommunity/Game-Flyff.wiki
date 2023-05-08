@@ -1,4 +1,7 @@
 ### Database
+
+It is recommended to use MySQL for the website and then configure the SQLServer connection after selecting the game flyff during the setup.
+
 - [Change SQL Server Authentication to mixe](https://www.google.com/search?q=Change+SQL+Server+Authentication+Mode) and restart the SQL Server
 - Create a user with a password and replace "MyNewAdminUser" and "abcd" (please use strong password)
 

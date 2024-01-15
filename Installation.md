@@ -23,3 +23,4 @@ EXEC sp_addsrvrolemember
 - Download the CMS : [https://azuriom.com/en/download](https://azuriom.com/en/download)
 - Follow the installation steps
 - Now go to the Servers section (left menu in admin panel) and add a Flyff server (default port for **PN_ADBILL** is 29000, used for in-game real time item transfers in the shop)
+- Keep in mind that if the CMS is on the same machine as the flyff server, the ip address has to be 127.0.0.1

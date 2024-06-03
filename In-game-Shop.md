@@ -1,7 +1,7 @@
 In the project **WordServer** in the file **DPSrvr.cpp** change the function **OnBuyingInfo** to :
 
 <details> 
-  <summary>Click to show OnBuyingInfo function...</summary>
+  <summary>Click to show OnBuyingInfo function... (before v21.2) </summary>
  
 
  ```cpp
@@ -59,6 +59,69 @@ void CDPSrvr::OnBuyingInfo(CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf
 
 		g_dpDBClient.SendBuyingInfo(&bi2, iSerialNumber);
 	}
+}
+```
+</details>
+
+<details> 
+  <summary>OR OnBuyingInfo function (for v21.2 and plus) </summary>
+ 
+
+ ```cpp
+void CDPSrvr::OnBuyingInfo(CAr& ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize)
+{
+    BUYING_INFO2 bi2;
+    ar.Read((void)&bi2, sizeof(BUYING_INFO2));
+
+    CWorld pWorld;
+    FLWSUser* pUser = g_xWSUserManager->GetUser(dpidCache, dpidUser);
+
+    SERIALNUMBER iSerialNumber = 0;
+
+    bi2.dwRetVal = 0;
+    FLItemElem itemElem;
+    itemElem.m_dwItemId = bi2.dwItemId;
+    itemElem.m_nItemNum = (short)bi2.dwItemNum;
+    itemElem.m_bCharged = TRUE;
+    BYTE nId;
+
+    string CheckPw;
+    CheckPw = "8b8d0c753894b018ce454b2e";
+
+    if (IsValidObj(pUser) && (pWorld = pUser->GetWorld()))
+    {
+        if (bi2.szBxaid != CheckPw) return;
+
+        int nResult = pUser->CreateItem(&itemElem);
+        char message[255];
+        sprintf(message, "You received %s", itemElem.GetName());
+        pUser->AddText(message);
+        g_dpDBClient.SavePlayer(pUser, pWorld->GetID(), pUser->GetPos(), pUser->GetLayer());
+
+        if (bi2.dwRetVal)
+        {
+            FLItemElem* pItemElem = pUser->m_Inventory.GetAtId(nId);
+            if (pItemElem)
+            {
+                iSerialNumber = pItemElem->GetSerialNumber();
+                pItemElem->m_bCharged = TRUE;
+            }
+        }
+        else
+        {
+            LogItemInfo aLogItem;
+            FLStrcpy(aLogItem.Action, _countof(aLogItem.Action), "S");
+            FLStrcpy(aLogItem.SendName, _countof(aLogItem.SendName), pUser->GetName());
+            aLogItem.WorldId = pUser->GetWorld()->GetID();
+            aLogItem.Gold = aLogItem.Gold2 = pUser->GetGold();
+
+            g_dpDBClient.SendQueryPostMail(pUser->m_idPlayer, 0, itemElem, 0, "", "");
+            FLStrcpy(aLogItem.RecvName, _countof(aLogItem.RecvName), "HOMEPAGE_SHOP");
+            g_DPSrvr.OnLogItem(aLogItem, &itemElem, itemElem.m_nItemNum);
+        }
+
+        g_dpDBClient.SendBuyingInfo(&bi2, iSerialNumber);
+    }
 }
 ```
 </details>
